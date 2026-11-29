@@ -25,30 +25,18 @@ int main(int argc, char **argv) {
         printf("XOR encryption result: %s\n", val);
         return 0;
     } else if (strcmp(argv[1], "ceasar") == 0) {
-        if (argc < 4) {
-            printf("Command cannot be processed\n");
-            return 1;
-        }
-        size_t len = strlen(argv[2]);
-        unsigned char *val = (unsigned char *)argv[2];
-        unsigned char key = argv[3][0];
+        unsigned char val[] = "word";
+        size_t len = strlen((const char *)val);
+        unsigned char key = 'a';
+
+        printf("Original value: %s for key %c\n", val, key);
 
         ceasarEncrypt(val, len, key);
-
-        printf("ceasar encryption result: %s\n", val);
-        return 0;
-    } else if (strcmp(argv[1], "ceasar_de") == 0) {
-        if (argc < 4) {
-            printf("Command cannot be processed\n");
-            return 1;
-        }
-        size_t len = strlen(argv[2]);
-        unsigned char *val = (unsigned char *)argv[2];
-        unsigned char key = argv[3][0];
+        printf("Encrypted value: %s\n", val);
 
         ceasarDecrypt(val, len, key);
+        printf("Decrypted value: %s\n", val);
 
-        printf("ceasar decryption result: %s\n", val);
         return 0;
     } else if (strcmp(argv[1], "feistel") == 0) {
         uint64_t key = 0x123456789ABCDEF0;
